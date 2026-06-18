@@ -1,0 +1,17 @@
+services:
+  api:
+    build: .
+    container_name: nest-auth-api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      PORT: 8080
+      DATABASE_URL: file:/app/prisma/dev.db
+    volumes:
+      - prisma-data:/app/prisma
+
+volumes:
+  prisma-data:

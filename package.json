@@ -1,0 +1,25 @@
+{
+    "name":  "ecommerce-crm-monorepo",
+    "private":  true,
+    "workspaces":  [
+                       "apps/*",
+                       "packages/*"
+                   ],
+    "scripts":  {
+                    "dev":  "turbo dev",
+                    "build":  "turbo build",
+                    "lint":  "turbo lint",
+                    "start":  "turbo start",
+                    "typecheck":  "turbo typecheck",
+                    "test":  "turbo test",
+                    "docker:build":  "docker compose build",
+                    "docker:up":  "docker compose up -d --build",
+                    "docker:down":  "docker compose down",
+                    "docker:logs":  "docker compose logs -f"
+                },
+    "devDependencies":  {
+                            "turbo":  "^2.5.4"
+                        },
+    "packageManager":  "npm@11.12.1",
+    "version":  "0.1.0"
+}

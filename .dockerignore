@@ -1,0 +1,16 @@
+.git
+.gitignore
+**/node_modules
+**/.next
+**/.turbo
+**/dist
+**/coverage
+**/.env
+**/.env.*.local
+**/npm-debug.log*
+apps/api/generated
+apps/api/src/generated
+apps/api/prisma/dev.db
+Dockerfile*
+docker-compose*.yml
+README.md

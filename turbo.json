@@ -1,0 +1,81 @@
+{
+    "$schema":  "https://turbo.build/schema.json",
+    "globalDependencies":  [
+                               "**/.env",
+                               "**/.env.local",
+                               "**/.env.*.local",
+                               "**/.env.example"
+                           ],
+    "globalEnv":  [
+                      "NODE_ENV",
+                      "BACKEND_URL",
+                      "SESSION_SECRET_KEY",
+                      "SESSION_COOKIE_NAME",
+                      "SESSION_MAX_AGE_DAYS",
+                      "DOCKER_ENV",
+                      "PORT",
+                      "DATABASE_URL",
+                      "CORS_ORIGIN",
+                      "FRONTEND_URL",
+                      "CLIENT_URL",
+                      "JWT_SECRET",
+                      "JWT_EXPIRES_IN",
+                      "JWT_REFRESH_SECRET",
+                      "JWT_REFRESH_EXPIRES_IN",
+                      "GOOGLE_CLIENT_ID",
+                      "GOOGLE_CLIENT_SECRET",
+                      "GOOGLE_CALLBACK_URL",
+                      "CLOUD_NAME",
+                      "CLOUD_API_KEY",
+                      "CLOUD_API_SECRET"
+                  ],
+    "tasks":  {
+                  "build":  {
+                                "dependsOn":  [
+                                                  "^build"
+                                              ],
+                                "inputs":  [
+                                               "$TURBO_DEFAULT$",
+                                               ".env*"
+                                           ],
+                                "outputs":  [
+                                                "dist/**",
+                                                ".next/**",
+                                                "!.next/cache/**",
+                                                "generated/**"
+                                            ]
+                            },
+                  "dev":  {
+                              "cache":  false,
+                              "persistent":  true
+                          },
+                  "start":  {
+                                "cache":  false,
+                                "persistent":  true
+                            },
+                  "lint":  {
+                               "dependsOn":  [
+                                                 "^lint"
+                                             ],
+                               "outputs":  [
+
+                                           ]
+                           },
+                  "typecheck":  {
+                                    "dependsOn":  [
+                                                      "^typecheck"
+                                                  ],
+                                    "outputs":  [
+
+                                                ]
+                                },
+                  "test":  {
+                               "dependsOn":  [
+                                                 "^test"
+                                             ],
+                               "outputs":  [
+
+                                           ]
+                           }
+              }
+}

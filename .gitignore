@@ -1,0 +1,15 @@
+node_modules
+.turbo
+dist
+.next
+coverage
+.env
+.env.local
+npm-debug.log*
+apps/*/package-lock.json
+apps/*/tsconfig.tsbuildinfo
+apps/*/.turbo
+apps/api/generated
+apps/api/prisma/dev.db
+.env.docker
+apps/api/prisma/migrations/migration_lock.toml
